@@ -3,6 +3,7 @@ import "./globals.css";
 import AuthProvider from "./_providers/Authprovider";
 import SocketProvider from "./_providers/SocketProvider";
 import AppShell from "./components/AppShell";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
     title: "Focentra — A little space to focus",
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                         <AppShell>{children}</AppShell>
                     </SocketProvider>
                 </AuthProvider>
+                <Analytics />
             </body>
         </html>
     );
